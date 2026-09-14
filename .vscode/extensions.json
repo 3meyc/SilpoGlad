@@ -1,0 +1,15 @@
+{
+  "recommendations": [
+    "svelte.svelte-vscode",
+    "bradlc.vscode-tailwindcss",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "yoavbls.pretty-ts-errors",
+    "chanzhaoyu.svelte-5-snippets",
+    "fallow-rs.fallow-vscode",
+    "anthropic.claude-code",
+    "streetsidesoftware.code-spell-checker",
+    "bierner.markdown-mermaid",
+    "mhutchie.git-graph"
+  ]
+}

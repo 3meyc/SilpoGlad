@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    @apply h-full;
+  }
+
+  body {
+    @apply bg-neutral-950 text-neutral-100;
+  }
+
+  /* Label text inside actionable controls must not be selectable — a drag that starts on a
+     button otherwise selects its caption instead of registering as a click. */
+  button,
+  [role="button"] {
+    @apply select-none;
+  }
+}

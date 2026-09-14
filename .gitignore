@@ -1,0 +1,24 @@
+node_modules
+dist
+.DS_Store
+*.local
+.env
+.env.*
+
+temp
+coverage
+
+# AI
+.cursor/plans/
+.cursor/skills/commit-messages/preflight-counters.json
+# .claude/rules + .claude/skills are generated (pnpm run sync:agent-config) and committed
+.claude/settings.local.json
+
+# tsc declaration output. `composite: true` implies declaration emit, so any bare
+# `tsc -b` / `tsc -p` writes a .d.ts beside every source; both tsconfigs set an outDir
+# under node_modules/.tmp, and these rules stop a stray run being committed.
+# Hand-written ambient declarations must be negated here, as src/vite-env.d.ts is.
+/*.d.ts
+src/**/*.d.ts
+scripts/**/*.d.ts
+!src/vite-env.d.ts

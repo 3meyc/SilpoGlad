@@ -1,0 +1,68 @@
+{
+  "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
+  "entry": ["scripts/git-branch-context.mjs"],
+  "ignoreExportsUsedInFile": true,
+  "ignorePatterns": ["**/*.d.ts", "**/*.generated.ts"],
+  "ignoreDependencies": [
+    "jiti",
+    "prettier-plugin-svelte",
+    "prettier-plugin-tailwindcss",
+    "@lucide/svelte",
+    "svelte",
+    "tailwindcss",
+    "autoprefixer",
+    "postcss"
+  ],
+  "ignoreExports": [
+    {
+      "file": "src/scripts/consts/app.ts",
+      "exports": ["*"]
+    }
+  ],
+  "duplicates": {
+    "ignore": ["**/*.d.ts"],
+    "minLines": 18,
+    "minTokens": 60
+  },
+  "health": {
+    "maxCyclomatic": 20,
+    "maxCognitive": 15,
+    "maxCrap": 90
+  },
+  "rules": {
+    "unused-types": "off",
+    "boundary-violation": "warn"
+  },
+  "boundaries": {
+    "zones": [
+      { "name": "tests", "patterns": ["src/**/*.test.ts"] },
+      { "name": "ui", "patterns": ["src/lib/**", "src/App.svelte"] },
+      { "name": "stores", "patterns": ["src/scripts/stores/**"] },
+      { "name": "services", "patterns": ["src/scripts/services/**"] },
+      { "name": "helpers", "patterns": ["src/scripts/helpers/**"] },
+      {
+        "name": "config",
+        "patterns": ["src/scripts/consts/**", "src/scripts/types/**", "src/scripts/utils/**"]
+      },
+      { "name": "shell", "patterns": ["src/main.ts"] }
+    ],
+    "rules": [
+      { "from": "ui", "allow": ["stores", "services", "helpers", "config", "shell", "ui"] },
+      { "from": "stores", "allow": ["services", "helpers", "config", "shell", "stores"] },
+      {
+        "from": "services",
+        "allow": ["stores", "helpers", "config", "shell", "ui", "services"]
+      },
+      { "from": "helpers", "allow": ["helpers", "config", "stores", "services", "ui", "shell"] },
+      { "from": "config", "allow": ["config", "shell"] },
+      {
+        "from": "shell",
+        "allow": ["ui", "stores", "services", "helpers", "config", "shell"]
+      },
+      {
+        "from": "tests",
+        "allow": ["ui", "stores", "services", "helpers", "config", "shell", "tests"]
+      }
+    ]
+  }
+}

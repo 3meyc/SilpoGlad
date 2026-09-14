@@ -1,0 +1,36 @@
+{
+  "extends": "@tsconfig/svelte/tsconfig.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    // `composite` implies declaration emit; without an outDir tsc writes every .d.ts next to
+    // its source. Nothing consumes these declarations — keep them out of the tracked tree.
+    "outDir": "./node_modules/.tmp/types/app",
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "composite": true,
+    "module": "ESNext",
+    "types": ["svelte", "vite/client", "node"],
+    "allowJs": true,
+    "checkJs": true,
+    "moduleDetection": "force",
+    "moduleResolution": "bundler",
+    "allowArbitraryExtensions": true,
+    "emitDeclarationOnly": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "paths": {
+      "@app-types/*": ["./src/scripts/types/*"],
+      "@scripts/*": ["./src/scripts/*"],
+      "@consts/*": ["./src/scripts/consts/*"],
+      "@stores/*": ["./src/scripts/stores/*"],
+      "@helpers/*": ["./src/scripts/helpers/*"],
+      "@services/*": ["./src/scripts/services/*"],
+      "@lib/*": ["./src/lib/*"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.js", "src/**/*.svelte", "src/**/*.json"]
+}

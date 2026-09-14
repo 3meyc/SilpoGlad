@@ -1,0 +1,9 @@
+dist
+node_modules
+coverage
+.vite
+.cursor
+.claude
+pnpm-lock.yaml
+*.min.js
+*.min.css

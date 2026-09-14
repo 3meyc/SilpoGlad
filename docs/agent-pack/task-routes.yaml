@@ -1,0 +1,132 @@
+# Machine-readable task routing.
+
+version: 1
+
+default_checks:
+  - pnpm run check
+  - pnpm run lint
+  - pnpm run test
+  - pnpm run build
+
+fast_read_order:
+  - PROJECT_OVERVIEW.md
+  - ARCHITECTURE_MAP.md
+  - DOMAIN_GLOSSARY.md
+  - recipes/README.md
+  - VERIFICATION_GUIDE.md
+
+triage:
+  - id: broad-or-unclear
+    match: Task is broad or requirements are unclear
+    docs:
+      - PROJECT_OVERVIEW.md
+      - ARCHITECTURE_MAP.md
+  - id: ui-only
+    match: Styling, layout, icon, or copy change with no new state
+    docs:
+      - ARCHITECTURE_MAP.md
+    checks:
+      - pnpm run check
+      - pnpm run lint
+    verification_sections:
+      - ui-change
+    skills:
+      - tailwind-3-stylist
+      - lucide-svelte-icon-assistant
+  - id: build-or-tooling
+    match: Vite, TypeScript, ESLint, Prettier, or dependency problem
+    docs:
+      - ARCHITECTURE_MAP.md
+    verification_sections:
+      - build-and-tooling
+    skills:
+      - vite-integration-specialist
+      - debugging-productivity-companion
+
+task_types:
+  new-feature:
+    label: Add a user-facing feature across UI, state and logic
+    docs:
+      - PROJECT_OVERVIEW.md
+      - ARCHITECTURE_MAP.md
+      - DOMAIN_GLOSSARY.md
+      - recipes/add-ui-component.md
+      - recipes/add-store-or-service.md
+    checks: default
+    verification_sections:
+      - full-check-set
+      - ui-change
+    skills:
+      - svelte-5-code-wrighter
+      - tailwind-3-stylist
+  ui-component:
+    label: Add or restructure a reusable component under src/lib/components/
+    docs:
+      - ARCHITECTURE_MAP.md
+      - recipes/add-ui-component.md
+    checks:
+      - pnpm run check
+      - pnpm run lint
+      - pnpm run test
+    verification_sections:
+      - ui-change
+    skills:
+      - svelte-5-code-wrighter
+      - tailwind-3-stylist
+      - lucide-svelte-icon-assistant
+  app-state:
+    label: Add or change a rune store or an orchestration service
+    docs:
+      - ARCHITECTURE_MAP.md
+      - DOMAIN_GLOSSARY.md
+      - recipes/add-store-or-service.md
+    checks: default
+    verification_sections:
+      - full-check-set
+    skills:
+      - svelte-5-code-wrighter
+  pure-logic:
+    label: Add or change a pure helper with unit tests
+    docs:
+      - ARCHITECTURE_MAP.md
+      - recipes/add-helper-with-tests.md
+    checks:
+      - pnpm run check
+      - pnpm run test
+    verification_sections:
+      - unit-tests
+  build-tooling:
+    label: Vite, TypeScript, lint, format or dependency change
+    docs:
+      - ARCHITECTURE_MAP.md
+    checks: default
+    verification_sections:
+      - build-and-tooling
+      - full-check-set
+    skills:
+      - vite-integration-specialist
+      - debugging-productivity-companion
+  agent-config:
+    label: Edit rules or skills under .cursor/ and regenerate .claude/
+    docs:
+      - ../ai-tooling.md
+    checks:
+      - pnpm run sync:agent-config
+      - pnpm run verify:agent-config
+      - node scripts/verify-agent-pack.mjs
+    verification_sections:
+      - agent-config
+  agent-pack-docs:
+    label: Update agent-pack documentation, recipes or routing
+    docs:
+      - INDEX.md
+      - TASK_RECIPES.md
+      - recipes/README.md
+    checks:
+      - node scripts/verify-agent-pack.mjs
+      - node scripts/verify-agent-pack-freshness.mjs --since=HEAD
+    verification_sections:
+      - agent-pack-freshness
+    skills:
+      - agent-pack-freshness
+      - docs-review
